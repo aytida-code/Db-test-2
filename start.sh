@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PORT=51861
+PORT=${PORT:-41141}
 export PORT
 export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")"
@@ -10,4 +10,4 @@ fi
 . .venv/bin/activate
 python -m ensurepip --upgrade >/dev/null 2>&1 || true
 python -m pip install -r requirements.txt -q
-exec uvicorn app.main:app --host 0.0.0.0 --port 51861 --reload
+exec uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --reload

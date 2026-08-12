@@ -6,7 +6,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.auth import get_current_user
 from app.database import get_db
 from app.models import MultiplicationQuery, UserAccount
-from app.schemas import MultiplicationQueryCreate, MultiplicationQueryRead, MultiplicationQueryUpdate
+from app.schemas import (
+    MultiplicationQueryCreate,
+    MultiplicationQueryRead,
+    MultiplicationQueryUpdate,
+    MultiplyNumbersRequest,
+    MultiplyNumbersResponse,
+)
 
 router = APIRouter(prefix="/tables", tags=["tables"])
 
@@ -69,6 +75,11 @@ async def list_table_queries(
         .limit(limit)
     )
     return list(result.scalars().all())
+
+
+@router.post("/multiply", response_model=MultiplyNumbersResponse)
+async def multiply_numbers(payload: MultiplyNumbersRequest) -> MultiplyNumbersResponse:
+    return MultiplyNumbersResponse(left=payload.left, right=payload.right, result=payload.left * payload.right)
 
 
 @router.get("/{query_id}", response_model=MultiplicationQueryRead)

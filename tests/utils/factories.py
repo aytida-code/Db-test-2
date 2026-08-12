@@ -8,3 +8,7 @@ def user_payload() -> dict[str, str]:
 
 def table_payload(number: int = 5) -> dict[str, int]:
     return {"number": number}
+
+
+def multiply_payload(left: int = 6, right: int = 7) -> dict[str, int]:
+    return {"left": left, "right": right}

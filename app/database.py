@@ -3,7 +3,7 @@ import os
 from collections.abc import AsyncGenerator
 
 from dotenv import load_dotenv
-load_dotenv('.env_0b7c106d-9595-4ce2-b3cc-0b7ff444a228', override=True)
+load_dotenv('.env_9bfa9f1f5b4ce56b', override=True)
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase

@@ -33,6 +33,17 @@ class TableRow(BaseModel):
     result: int
 
 
+class MultiplyNumbersRequest(BaseModel):
+    left: int
+    right: int
+
+
+class MultiplyNumbersResponse(BaseModel):
+    left: int
+    right: int
+    result: int
+
+
 class MultiplicationQueryCreate(BaseModel):
     number: int = Field(ge=1, le=10, description="Base number between 1 and 10")
 

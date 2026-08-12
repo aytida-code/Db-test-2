@@ -1,5 +1,11 @@
 # Tests for authenticated multiplication-table query CRUD endpoints.
-from tests.utils.factories import table_payload
+from tests.utils.factories import multiply_payload, table_payload
+
+
+async def test_multiply_two_numbers(client):
+    response = await client.post("/api/v1/tables/multiply", json=multiply_payload(6, 7))
+    assert response.status_code == 200, response.text
+    assert response.json() == {"left": 6, "right": 7, "result": 42}
 
 
 async def test_create(client, auth_headers):

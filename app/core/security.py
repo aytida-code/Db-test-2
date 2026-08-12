@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from dotenv import load_dotenv
-load_dotenv('.env_0b7c106d-9595-4ce2-b3cc-0b7ff444a228', override=True)
+load_dotenv('.env_9bfa9f1f5b4ce56b', override=True)
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
