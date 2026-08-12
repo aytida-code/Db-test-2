@@ -6,3 +6,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .code_index/
+api_test_report.xlsx
+changes_report.docx
+generate_api_report.py
+generate_changes_report.py
+start_9bfa9f1f5b4ce56b.sh
+pr_url.txt

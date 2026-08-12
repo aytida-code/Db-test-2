@@ -50,16 +50,16 @@ Key variables:
 | `SECRET_KEY` | local development fallback |
 | `JWT_ALGORITHM` | `HS256` |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` |
-| `PORT` | `41141` |
+| `PORT` | `58337` |
 
 ## Run Locally
 
 ```bash
 chmod +x ./start.sh
-PORT=41141 bash ./start.sh
+PORT=58337 bash ./start.sh
 ```
 
-The API will listen on `http://localhost:41141`.
+The API will listen on `http://localhost:58337`.
 
 ## API Endpoints
 
@@ -80,15 +80,15 @@ The API will listen on `http://localhost:41141`.
 ## Example Flow
 
 ```bash
-curl --max-time 60 -X POST http://localhost:41141/api/v1/auth/register \
+curl --max-time 60 -X POST http://localhost:58337/api/v1/auth/register \
   -H 'Content-Type: application/json' \
   -d '{"email":"demo@example.com","password":"password123"}'
 
-TOKEN=$(curl --max-time 60 -s -X POST http://localhost:41141/api/v1/auth/login \
+TOKEN=$(curl --max-time 60 -s -X POST http://localhost:58337/api/v1/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"demo@example.com","password":"password123"}' | python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])')
 
-curl --max-time 60 -X POST http://localhost:41141/api/v1/tables \
+curl --max-time 60 -X POST http://localhost:58337/api/v1/tables \
   -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"number":7}'
@@ -119,4 +119,4 @@ docker compose up --build
 
 - Multiplication table input is strictly validated to the range 1 through 10.
 - JWT-protected table-query endpoints only expose records owned by the authenticated user.
-- The server port is fixed to `41141` by the generated start scripts and Docker configuration.
+- The server port is fixed to `58337` by the generated start scripts and Docker configuration.

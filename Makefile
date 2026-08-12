@@ -5,7 +5,7 @@ install:
 	. .venv/bin/activate && pip install -r requirements.txt
 
 run:
-	chmod +x ./start.sh && PORT=41141 bash ./start.sh
+	chmod +x ./start.sh && PORT=58337 bash ./start.sh
 
 seed:
 	. .venv/bin/activate && python seed.py

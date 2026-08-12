@@ -4,7 +4,7 @@ services:
     env_file:
       - .env_9bfa9f1f5b4ce56b
     ports:
-      - "41141:41141"
+      - "58337:58337"
     depends_on:
       mysql:
         condition: service_healthy

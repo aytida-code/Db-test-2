@@ -15,11 +15,11 @@ COMMIT_MESSAGE: Add two-number multiplication endpoint
 - `tests/conftest.py` — switched dotenv loading to `.env_9bfa9f1f5b4ce56b`.
 - `seed.py` — switched dotenv loading to `.env_9bfa9f1f5b4ce56b`.
 - `README.md` — documented the new endpoint and updated local environment/port references.
-- `start.sh` — made the server use port 41141 by default while respecting `PORT`.
-- `Dockerfile` — updated container runtime port, health check, and command to 41141.
-- `docker-compose.yml` — updated API env file and port mapping to 41141.
-- `Makefile` — updated the local run target to port 41141.
-- `start.bat` — updated the Windows startup port to 41141.
+- `start.sh` — made the server use port 58337 by default while respecting `PORT`.
+- `Dockerfile` — updated container runtime port, health check, and command to 58337.
+- `docker-compose.yml` — updated API env file and port mapping to 58337.
+- `Makefile` — updated the local run target to port 58337.
+- `start.bat` — updated the Windows startup port to 58337.
 
 ## Files Added
 - `.env_9bfa9f1f5b4ce56b` — environment file containing resolved database URL and runtime configuration.

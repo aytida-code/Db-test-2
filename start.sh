@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PORT=${PORT:-41141}
+PORT=${PORT:-58337}
 export PORT
 export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")"
