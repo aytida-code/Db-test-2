@@ -1,0 +1,17 @@
+aiomysql
+bcrypt==4.0.1
+cryptography
+email-validator
+fastapi
+greenlet
+httpx
+openpyxl
+passlib[bcrypt]
+pydantic
+pytest
+pytest-asyncio
+python-docx
+python-dotenv
+python-jose[cryptography]
+SQLAlchemy
+uvicorn[standard]
