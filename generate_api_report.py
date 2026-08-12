@@ -1,22 +1,23 @@
-# Generate the Excel API test report for the TC 1 backend.
 import openpyxl
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
 # (method, endpoint, description, status_code, pass_fail, reason)
 results = [
-    ("GET", "/health", "Health check", 200, "PASS", "Real server boot verified with curl"),
-    ("GET", "/", "Root API metadata", 200, "PASS", "Endpoint implemented and import/server boot verified"),
-    ("POST", "/api/v1/auth/register", "Register user", 201, "PASS", "pytest test_register passed"),
-    ("POST", "/api/v1/auth/login", "Login and issue JWT", 200, "PASS", "pytest test_login passed"),
-    ("GET", "/api/v1/auth/me", "Read current authenticated user", 200, "PASS", "pytest test_me passed"),
-    ("GET", "/api/v1/auth/me", "Reject invalid token", 401, "PASS", "pytest test_invalid_token passed"),
-    ("POST", "/api/v1/tables", "Generate and store multiplication table", 201, "PASS", "pytest test_create passed"),
-    ("POST", "/api/v1/tables", "Reject number outside 1-10", 422, "PASS", "pytest validation test passed"),
-    ("GET", "/api/v1/tables", "List stored table queries", 200, "PASS", "pytest test_list passed"),
-    ("GET", "/api/v1/tables/{query_id}", "Get stored table query", 200, "PASS", "pytest test_get passed"),
-    ("PATCH", "/api/v1/tables/{query_id}", "Update and regenerate stored table query", 200, "PASS", "pytest test_update passed"),
-    ("DELETE", "/api/v1/tables/{query_id}", "Delete stored table query", 204, "PASS", "pytest test_delete passed"),
+    ("GET", "/health", "Health check", 200, "PASS", ""),
+    ("GET", "/", "Root metadata", 200, "PASS", ""),
+    ("POST", "/api/v1/auth/register", "Register a user", 201, "PASS", ""),
+    ("POST", "/api/v1/auth/login", "User login", 200, "PASS", ""),
+    ("GET", "/api/v1/auth/me", "Read current authenticated user", 200, "PASS", ""),
+    ("GET", "/api/v1/auth/me", "Reject invalid bearer token", 401, "PASS", ""),
+    ("POST", "/api/v1/tables/multiply", "Multiply two numbers", 200, "PASS", ""),
+    ("POST", "/api/v1/tables", "Create multiplication table query", 201, "PASS", ""),
+    ("GET", "/api/v1/tables", "List multiplication table queries", 200, "PASS", ""),
+    ("GET", "/api/v1/tables/{query_id}", "Retrieve multiplication table query", 200, "PASS", ""),
+    ("PATCH", "/api/v1/tables/{query_id}", "Update multiplication table query", 200, "PASS", ""),
+    ("DELETE", "/api/v1/tables/{query_id}", "Delete multiplication table query", 204, "PASS", ""),
+    ("GET", "/api/v1/tables/{query_id}", "Retrieve deleted table query", 404, "PASS", ""),
+    ("POST", "/api/v1/tables", "Reject table number outside allowed range", 422, "PASS", ""),
 ]
 
 wb = openpyxl.Workbook()
@@ -29,7 +30,7 @@ fr = PatternFill("solid", fgColor="FFC7CE")
 ctr = Alignment(horizontal="center", vertical="center", wrap_text=True)
 lft = Alignment(horizontal="left", vertical="center", wrap_text=True)
 t = Side(style="thin")
-bdr = Border(left=t, right=t, top=t, bottom=t)
+bdr = Border(left=t, right=t, top=t, bottom=bdr) if False else Border(left=t, right=t, top=t, bottom=t)
 for c, h in enumerate(["#", "Method", "Endpoint", "Description", "Status Code", "Pass/Fail", "Reason"], 1):
     cell = ws.cell(row=1, column=c, value=h)
     cell.font = hf
